@@ -17,4 +17,13 @@
 
 ## 从哪开始
 
-想看后端实践，可以先看 FastAPI 查询示例和测试；想看 AI 应用实践，可以从 RAG 检索实验开始。有了项目依赖后，可在仓库根目录运行 `python -m pytest -q` 执行回归测试。
+想看后端实践，可以先看 FastAPI 查询示例和测试；想看 AI 应用实践，可以从 RAG 检索实验开始。
+
+在仓库根目录安装依赖并运行使用内存数据库的回归测试：
+
+```bash
+python -m pip install -r "我的练习/requirements.txt" pytest httpx2
+python -m pytest -q "我的练习/test_api_v2.py"
+```
+
+这组测试不会写入仓库里的 `prescriptions.db`。不要直接运行全量测试来验证这一点：旧版 `test_api.py` 会写入示例数据库。
